@@ -5,34 +5,24 @@ services:
     build: ./backend
     container_name: cinema-app
     ports: 
-        -"8000:9000"
+      - "8000:8000"
     volumes:
       - ./backend:/var/www
     depends_on:
       - postgres
-  
-  frontend:
-    build: ./frontend
-    container_name: react-app
-    ports: 
-    - "5173:5173"
-    volumes:
-    - ./frontend:/app
-    depends_on:
-    - backend
 
   postgres:
     image: postgres:16
     container_name: cinema-db
     restart: always
-    enviroment:
+    environment:
       POSTGRES_DB: cinema
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports: 
       - "5432:5432"
     volumes:
-      - posgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
 
 volumes:
   postgres_data:
