@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class MovieService
 {
@@ -23,4 +25,32 @@ class MovieService
 
         return $response->json();
     }
+
+    public function salvar(array $data): Movie
+    {
+        DB::beginTransaction();
+
+        try {
+            
+            $movie = new Movie();
+
+            $movie->nome = $data['nome'];
+            $movie->descricao = $data['descricao'] ?? null;
+            $movie->data_lancamento = $data['data_lancamento'] ?? null;
+            $movie->diretor = $data['diretor'] ?? null;
+            $movie->genero = $data['genero'] ?? null;
+            
+            $movie->save();
+
+            DB::commit();
+
+            return $movie;
+
+        } catch (Throwable $execption) {
+            DB::rollbacK();
+
+            throw $exception;
+        }
+    }
+
 }
